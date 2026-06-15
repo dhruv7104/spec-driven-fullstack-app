@@ -23,3 +23,7 @@ build/
 bin/
 .specmatic/
 kafka-logs/
+node_modules/
+.env
+.env.*
+
