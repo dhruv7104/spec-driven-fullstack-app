@@ -1,0 +1,76 @@
+openapi: 3.0.1
+info:
+  title: PDF Signer API
+  version: 1.0.0
+paths:
+  /api/sign-pdf:
+    post:
+      summary: Sign and annotate a PDF document
+      parameters:
+        - name: X-Specmatic-Mock
+          in: header
+          required: false
+          description: Mock bypass flag for contract verification testing.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                pdf:
+                  type: string
+                  format: binary
+                  description: The PDF file to be signed.
+                  example: "dummypdf"
+                boxes:
+                  type: string
+                  description: A JSON string array representing fields to overlay on the PDF.
+                  example: '[{"fieldType":"text","xPercent":0.35,"yPercent":0.4,"wPercent":0.3,"hPercent":0.08,"value":"Specmatic Validation Test"}]'
+              required:
+                - pdf
+                - boxes
+      responses:
+        '200':
+          description: Signed PDF returned successfully
+          headers:
+            X-Original-Hash:
+              schema:
+                type: string
+              description: SHA-256 hash of the original uploaded PDF.
+            X-Signed-Hash:
+              schema:
+                type: string
+              description: SHA-256 hash of the newly signed PDF.
+            X-Pdf-Id:
+              schema:
+                type: string
+              description: UUID of the signed document.
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Client-side validation failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

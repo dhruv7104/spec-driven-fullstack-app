@@ -1,0 +1,25 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/api/sign-pdf",
+    "headers": {
+      "X-Specmatic-Mock": "true"
+    },
+    "multipart-formdata": [
+      {
+        "name": "pdf",
+        "filename": "@/Users/dhruv714/Spec-First Engineer/labs/pdf-signer/dummypdf.txt",
+        "contentType": "application/pdf"
+      },
+      {
+        "name": "boxes",
+        "content": "dummy-boxes-content",
+        "contentType": "text/plain"
+      }
+    ]
+  },
+  "http-response": {
+    "status": 200,
+    "body": "dummyresponse"
+  }
+}
